@@ -1,0 +1,539 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>اختبار أساسيات الكمبيوتر</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --primary: #4f46e5;
+  --primary-hover: #4338ca;
+  --primary-light: #eef2ff;
+  --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #311042 100%);
+  --card-bg: rgba(255, 255, 255, 0.95);
+  --text-main: #1e293b;
+  --text-muted: #64748b;
+  --border-color: #e2e8f0;
+  --success: #10b981;
+  --danger: #ef4444;
+  --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.2);
+  --radius: 16px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Cairo', sans-serif;
+}
+
+body {
+  background: var(--bg-gradient);
+  color: var(--text-main);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow-x: hidden;
+}
+
+.bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at 20% 20%, rgba(99, 102, 241, 0.15) 0%, transparent 40%),
+              radial-gradient(circle at 80% 80%, rgba(168, 85, 247, 0.15) 0%, transparent 40%);
+  z-index: -1;
+  pointer-events: none;
+}
+
+.topbar {
+  background: rgba(15, 23, 42, 0.85);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 20px 24px;
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 900px;
+  margin: 0 auto 30px auto;
+  width: 90%;
+  border-radius: 0 0 var(--radius) var(--radius);
+  box-shadow: var(--shadow-lg);
+}
+
+.eyebrow {
+  font-size: 0.85rem;
+  color: #818cf8;
+  font-weight: 700;
+}
+
+.topbar h1 {
+  font-size: 1.7rem;
+  font-weight: 800;
+  margin: 2px 0;
+}
+
+.topbar p {
+  color: #94a3b8;
+  font-size: 0.85rem;
+}
+
+.badge {
+  background: rgba(99, 102, 241, 0.2);
+  border: 1px solid rgba(99, 102, 241, 0.4);
+  color: #c7d2fe;
+  padding: 6px 16px;
+  border-radius: 50px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.container {
+  max-width: 850px;
+  width: 90%;
+  margin: 0 auto 40px auto;
+  flex: 1;
+}
+
+.card {
+  background: var(--card-bg);
+  backdrop-filter: blur(16px);
+  border-radius: var(--radius);
+  padding: 28px;
+  box-shadow: var(--shadow-lg);
+  margin-bottom: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.hidden {
+  display: none !important;
+}
+
+.start-card {
+  text-align: center;
+  padding: 50px 30px;
+}
+
+.hero-icon {
+  font-size: 3.8rem;
+  margin-bottom: 15px;
+  animation: bounce 2s infinite;
+}
+
+.start-card h2 {
+  font-size: 1.8rem;
+  margin-bottom: 10px;
+  color: #0f172a;
+}
+
+.start-card p {
+  color: var(--text-muted);
+  max-width: 520px;
+  margin: 0 auto 25px auto;
+  line-height: 1.6;
+}
+
+.start-card label {
+  display: block;
+  text-align: right;
+  max-width: 400px;
+  margin: 0 auto 20px auto;
+  font-weight: 700;
+  color: #334155;
+}
+
+.start-card input {
+  width: 100%;
+  padding: 12px 16px;
+  margin-top: 8px;
+  border: 2px solid var(--border-color);
+  border-radius: 12px;
+  font-size: 1rem;
+  outline: none;
+  transition: all 0.2s;
+}
+
+.start-card input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px var(--primary-light);
+}
+
+button.primary {
+  background: var(--primary);
+  color: white;
+  border: none;
+  padding: 12px 30px;
+  font-size: 1rem;
+  font-weight: 700;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+}
+
+button.primary:hover {
+  background: var(--primary-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(79, 70, 229, 0.4);
+}
+
+button.secondary {
+  background: #f1f5f9;
+  color: #334155;
+  border: 1px solid var(--border-color);
+  padding: 12px 30px;
+  font-size: 1rem;
+  font-weight: 700;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+button.secondary:hover {
+  background: #e2e8f0;
+}
+
+.exam-head {
+  position: sticky;
+  top: 15px;
+  z-index: 100;
+  background: rgba(255, 255, 255, 0.95);
+  border-right: 5px solid var(--primary);
+  padding: 16px 20px;
+}
+
+.exam-head > div:first-child {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  font-size: 1rem;
+}
+
+.progress-wrap {
+  width: 100%;
+  height: 8px;
+  background: #e2e8f0;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+#progressBar {
+  height: 100%;
+  background: linear-gradient(90deg, #6366f1, #a855f7);
+  width: 0%;
+  transition: width 0.3s ease;
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin: 35px 0 20px 0;
+  color: white;
+}
+
+.section-title span {
+  background: var(--primary);
+  color: white;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  box-shadow: 0 4px 10px rgba(79, 70, 229, 0.4);
+}
+
+.section-title small {
+  color: #a5b4fc;
+  font-size: 0.8rem;
+  display: block;
+}
+
+.section-title h3 {
+  font-size: 1.2rem;
+}
+
+.question {
+  position: relative;
+  display: flex;
+  gap: 16px;
+  border-right: 4px solid transparent;
+}
+
+.q-number {
+  background: #f1f5f9;
+  color: #475569;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.q-content {
+  flex: 1;
+}
+
+.q-text {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 16px;
+  line-height: 1.6;
+}
+
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border: 2px solid var(--border-color);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+  background: #fff;
+}
+
+.option:hover {
+  border-color: #a5b4fc;
+  background: var(--primary-light);
+}
+
+.option input {
+  display: none;
+}
+
+.radio {
+  width: 18px;
+  height: 18px;
+  border: 2px solid #cbd5e1;
+  border-radius: 50%;
+  position: relative;
+  transition: all 0.2s;
+}
+
+.option input:checked + .radio {
+  border-color: var(--primary);
+  background: var(--primary);
+}
+
+.option input:checked + .radio::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 7px;
+  height: 7px;
+  background: white;
+  border-radius: 50%;
+}
+
+.option input:checked ~ span:last-child {
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.answer-input, .essay-input {
+  width: 100%;
+  padding: 12px 16px;
+  border: 2px solid var(--border-color);
+  border-radius: 12px;
+  font-size: 0.95rem;
+  outline: none;
+  transition: all 0.2s;
+}
+
+.answer-input:focus, .essay-input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px var(--primary-light);
+}
+
+.essay-input {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.manual-note {
+  margin-top: 10px;
+  font-size: 0.85rem;
+  color: #854d0e;
+  background: #fef9c3;
+  padding: 8px 12px;
+  border-radius: 8px;
+}
+
+.question.correct {
+  border-right-color: var(--success);
+  background: rgba(236, 253, 245, 0.6);
+}
+
+.question.wrong {
+  border-right-color: var(--danger);
+  background: rgba(254, 242, 242, 0.6);
+}
+
+.result-card {
+  text-align: center;
+  padding: 40px 30px;
+}
+
+.result-icon {
+  font-size: 3.5rem;
+  margin-bottom: 10px;
+}
+
+.score-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 12px;
+  margin: 25px 0;
+}
+
+.score-grid > div {
+  background: #f8fafc;
+  border: 1px solid var(--border-color);
+  padding: 14px 10px;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.score-grid span {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.score-grid b {
+  font-size: 1.3rem;
+  color: #0f172a;
+}
+
+.result-message {
+  font-size: 1.3rem;
+  font-weight: 800;
+  margin-bottom: 25px;
+  color: var(--primary);
+}
+
+.submit-wrap {
+  text-align: center;
+  margin-top: 30px;
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+
+footer {
+  text-align: center;
+  padding: 20px;
+  color: #94a3b8;
+  font-size: 0.85rem;
+  margin-top: auto;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@media (max-width: 640px) {
+  .topbar {
+    flex-direction: column;
+    text-align: center;
+    gap: 10px;
+  }
+  .score-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .actions {
+    flex-direction: column;
+  }
+}
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<header class="topbar">
+  <div>
+    <div class="eyebrow">اختبار تفاعلي</div>
+    <h1>أساسيات الكمبيوتر</h1>
+    <p>اختبار شامل في Hardware • Software • Data • Information • Binary & Decimal</p>
+  </div>
+  <div class="badge">RTL • عربي</div>
+</header>
+
+<main class="container">
+  <section id="startCard" class="card start-card">
+    <div class="hero-icon">💻</div>
+    <h2>جاهز تبدأ الاختبار؟</h2>
+    <p>أجب عن الأسئلة بنفس صياغتها. سيتم تصحيح الأسئلة الموضوعية تلقائيًا، بينما الأسئلة المقالية والتفسيرية تظهر للمراجعة اليدوية.</p>
+    <label>اسم الطالب
+      <input id="studentName" type="text" placeholder="اكتب اسمك هنا">
+    </label>
+    <button id="startBtn" class="primary">ابدأ الاختبار 🚀</button>
+  </section>
+
+  <section id="examCard" class="hidden">
+    <div class="exam-head card">
+      <div>
+        <strong id="studentLabel"></strong>
+        <span id="progressText"></span>
+      </div>
+      <div class="progress-wrap">
+        <div id="progressBar"></div>
+      </div>
+    </div>
+    <form id="examForm"></form>
+    <div class="submit-wrap">
+      <button id="submitBtn" type="button" class="primary">إنهاء الاختبار وإظهار النتيجة</button>
+    </div>
+  </section>
+
+  <section id="resultCard" class="card result-card hidden">
+    <div class="result-icon">🏆</div>
+    <h2>نتيجة الاختبار</h2>
+    <div class="score-grid">
+      <div><span>الطالب</span><b id="resultName">—</b></div>
+      <div><span>الإجابات الصحيحة</span><b id="correctCount">0</b></div>
+      <div><span>الأخطاء</span><b id="wrongCount">0</b></div>
+      <div><span>الأسئلة الموضوعية</span><b id="objectiveCount">0</b></div>
+      <div><span>المقالية للمراجعة</span><b id="essayCount">0</b></div>
+      <div><span>النسبة الموضوعية</span><b id="percentage">0%</b></div>
+    </div>
+    <div id="resultMessage" class="result-message"></div>
+    <div class="actions">
+      <button id="reviewBtn" class="secondary">مراجعة الإجابات</button>
+      <button id="newBtn" class="primary">اختبار جديد</button>
+    </div>
+  </section>
+</main>
+
+<footer>اختبار أساسيات الكمبيوتر — ملف مستقل يعمل مباشرة على أي استضافة Static Hosting.</footer>
+
+<script>
+const QUESTIONS=[{"section":"اختر الإجابة الصحيحة","type":"mcq","question":"الكمبيوتر هو جهاز:","options":["ميكانيكي","إلكتروني","يدوي","ورقي"],"answer":1,"explanation":"","points":1},{"section":"اختر الإجابة الصحيحة","type":"mcq","question":"البيانات التي يدخلها المستخدم إلى الكمبيوتر تسمى:","options":["Output","Processing","Input","Storage"],"answer":2,"explanation":"","points":1},{"section":"اختر الإجابة الصحيحة","type":"mcq","question":"العملية التي يقوم فيها الكمبيوتر بمعالجة البيانات وفقًا للتعليمات تسمى:","options":["Input","Processing","Output","Storage"],"answer":1,"explanation":"","points":1},{"section":"اختر الإجابة الصحيحة","type":"mcq","question":"النتائج المفيدة التي يحصل عليها المستخدم تسمى:","options":["Input","Data","Output","Hardware"],"answer":2,"explanation":"","points":1},{"section":"اختر الإجابة الصحيحة","type":"mcq","question":"أي مما يلي يعتبر من وحدات الإدخال؟","options":["الشاشة","الطابعة","لوحة المفاتيح","السماعة"],"answer":2,"explanation":"","points":1},{"section":"اختر الإجابة الصحيحة","type":"mcq","question":"أي مما يلي يعتبر Hardware؟","options":["Windows","Google Chrome","Keyboard","Microsoft Word"],"answer":2,"explanation":"","points":1},{"section":"اختر الإجابة الصحيحة","type":"mcq","question":"أي مما يلي يعتبر Software؟","options":["Mouse","RAM","CPU","Windows"],"answer":3,"explanation":"","points":1},{"section":"اختر الإجابة الصحيحة","type":"mcq","question":"عقل الكمبيوتر هو:","options":["RAM","CPU","Hard Disk","Keyboard"],"answer":1,"explanation":"","points":1},{"section":"اختر الإجابة الصحيحة","type":"mcq","question":"الذاكرة المؤقتة التي تخزن البيانات أثناء تشغيل البرامج هي:","options":["RAM","Hard Disk","Monitor","Mouse"],"answer":0,"explanation":"","points":1},{"section":"اختر الإجابة الصحيحة","type":"mcq","question":"الوحدة التي تخزن البيانات حتى بعد إيقاف تشغيل الكمبيوتر هي:","options":["RAM","CPU","Storage","Keyboard"],"answer":2,"explanation":"","points":1},{"section":"اختر الإجابة الصحيحة","type":"mcq","question":"الكمبيوتر يفهم داخليًا لغة مكونة من:","options":["0 و1","1 و2","0 إلى 9","A وB"],"answer":0,"explanation":"","points":1},{"section":"اختر الإجابة الصحيحة","type":"mcq","question":"تسمى اللغة التي تعتمد على 0 و1:","options":["Decimal Language","Binary Language","Human Language","Programming Language"],"answer":1,"explanation":"","points":1},{"section":"اختر الإجابة الصحيحة","type":"mcq","question":"النظام العشري يستخدم:","options":["رقمين","8 أرقام","10 أرقام","16 رقمًا"],"answer":2,"explanation":"","points":1},{"section":"اختر الإجابة الصحيحة","type":"mcq","question":"النظام الثنائي هو نظام أساسه:","options":["2","8","10","16"],"answer":0,"explanation":"","points":1},{"section":"اختر الإجابة الصحيحة","type":"mcq","question":"النظام العشري هو نظام أساسه:","options":["2","5","8","10"],"answer":3,"explanation":"","points":1},{"section":"صح أم خطأ","type":"tf","question":"الكمبيوتر يفهم الكلمات والصور مباشرة كما يفهمها الإنسان.","options":["صح","خطأ"],"answer":1,"explanation":"الكمبيوتر يحول البيانات إلى صورة رقمية تعتمد على 0 و1 لمعالجتها.","points":1},{"section":"صح أم خطأ","type":"tf","question":"الـ Hardware هو الأجزاء التي يمكن رؤيتها ولمسها.","options":["صح","خطأ"],"answer":0,"explanation":"","points":1},{"section":"صح أم خطأ","type":"tf","question":"برنامج Microsoft Word يعتبر Hardware.","options":["صح","خطأ"],"answer":1,"explanation":"Microsoft Word يعتبر Software.","points":1},{"section":"صح أم خطأ","type":"tf","question":"الماوس ولوحة المفاتيح من Input Devices.","options":["صح","خطأ"],"answer":0,"explanation":"","points":1},{"section":"صح أم خطأ","type":"tf","question":"الشاشة تعتبر Output Device.","options":["صح","خطأ"],"answer":0,"explanation":"","points":1},{"section":"صح أم خطأ","type":"tf","question":"RAM تخزن البيانات بشكل مؤقت أثناء تشغيل البرامج.","options":["صح","خطأ"],"answer":0,"explanation":"","points":1},{"section":"صح أم خطأ","type":"tf","question":"Storage تفقد البيانات بمجرد إيقاف تشغيل الكمبيوتر.","options":["صح","خطأ"],"answer":1,"explanation":"التخزين يحتفظ بالبيانات حتى بعد إيقاف التشغيل.","points":1},{"section":"صح أم خطأ","type":"tf","question":"Binary System يستخدم الرقمين 0 و1 فقط.","options":["صح","خطأ"],"answer":0,"explanation":"","points":1},{"section":"صح أم خطأ","type":"tf","question":"Decimal System يستخدم الرقمين 0 و1 فقط.","options":["صح","خطأ"],"answer":1,"explanation":"يستخدم الأرقام من 0 إلى 9.","points":1},{"section":"صح أم خطأ","type":"tf","question":"Data هي معلومات تمت معالجتها وأصبحت مفيدة.","options":["صح","خطأ"],"answer":1,"explanation":"دي Information، أما Data فهي حقائق وبيانات خام.","points":1},{"section":"أكمل","type":"fill","question":"الكمبيوتر يستقبل البيانات من المستخدم كـ ______ ثم يعالجها ويعطي ______.","options":[],"answer":["Input","Output"],"explanation":"","points":1},{"section":"أكمل","type":"fill","question":"المكونات المادية للكمبيوتر تسمى ______.","options":[],"answer":["Hardware"],"explanation":"","points":1},{"section":"أكمل","type":"fill","question":"البرامج والتعليمات التي تجعل الكمبيوتر يعمل تسمى ______.","options":[],"answer":["Software"],"explanation":"","points":1},{"section":"أكمل","type":"fill","question":"الـ ______ ينفذ التعليمات ويعالج البيانات.","options":[],"answer":["CPU"],"explanation":"","points":1},{"section":"أكمل","type":"fill","question":"الـ ______ هي ذاكرة مؤقتة تخزن البيانات أثناء تشغيل البرامج.","options":[],"answer":["RAM"],"explanation":"","points":1},{"section":"أكمل","type":"fill","question":"البيانات الخام التي ليس لها معنى واضح بمفردها تسمى ______.","options":[],"answer":["Data"],"explanation":"","points":1},{"section":"أكمل","type":"fill","question":"البيانات التي تمت معالجتها وتنظيمها وأصبحت ذات معنى تسمى ______.","options":[],"answer":["Information"],"explanation":"","points":1},{"section":"أكمل","type":"fill","question":"تحويل البيانات من شكلها التناظري إلى شكل رقمي يعتمد على 0 و1 يسمى ______.","options":[],"answer":["Digitization"],"explanation":"","points":1},{"section":"أكمل","type":"fill","question":"النظام الذي يستخدم الأرقام من 0 إلى 9 يسمى النظام ______.","options":[],"answer":["العشري Decimal"],"explanation":"","points":1},{"section":"أكمل","type":"fill","question":"النظام الذي يستخدم 0 و1 فقط يسمى النظام ______.","options":[],"answer":["الثنائي Binary"],"explanation":"","points":1},{"section":"اختر","type":"mcq","question":"أي ترتيب يمثل دورة عمل الكمبيوتر بشكل صحيح?","options":["Output → Input → Storage → Processing","Input → Processing → Storage → Output","Storage → Output → Input → Processing","Processing → Input → Output → Storage"],"answer":1,"explanation":"الترتيب الأساسي لفكرة العمل هو Input → Processing → Output، والتخزين يمكن أن يحدث أثناء/بعد المعالجة حسب الاستخدام.","points":1},{"section":"اختر","type":"mcq","question":"إذا كتبت اسمك باستخدام لوحة المفاتيح، فإن لوحة المفاتيح تعتبر:","options":["Output","Input","Storage","Processing"],"answer":1,"explanation":"","points":1},{"section":"اختر","type":"mcq","question":"عندما يعالج CPU البيانات، فإن هذا يسمى:","options":["Storage","Processing","Input","Output"],"answer":1,"explanation":"","points":1},{"section":"اختر","type":"mcq","question":"أي من التالي يمكن لمسه?","options":["Windows","Google Chrome","Keyboard","Microsoft Word"],"answer":2,"explanation":"","points":1},{"section":"اختر","type":"mcq","question":"أي من التالي لا يمكن لمسه كقطعة مادية?","options":["Mouse","Monitor","RAM","Paint"],"answer":3,"explanation":"","points":1},{"section":"اختر","type":"mcq","question":"أي مما يلي يمثل Information وليس Data?","options":["70, 85, 50, 90","A, B, C","متوسط درجات الطلاب = 69.3","52, 8, 13"],"answer":2,"explanation":"","points":1},{"section":"اختر","type":"mcq","question":"درجات الطلاب قبل ترتيبها وتحليلها تعتبر:","options":["Information","Data","Output Device","Software"],"answer":1,"explanation":"","points":1},{"section":"اختر","type":"mcq","question":"تقرير يوضح أعلى درجة وأقل درجة ومتوسط درجات الطلاب يعتبر:","options":["Data","Raw Data","Information","Hardware"],"answer":2,"explanation":"","points":1},{"section":"علل","type":"essay","question":"لماذا لا نقول إن Microsoft Word من الـ Hardware?","options":[],"answer":"لأنه برنامج وتعليمات لا يمكن لمسها كقطعة مادية، ولذلك فهو Software.","explanation":"","points":0},{"section":"علل","type":"essay","question":"لماذا تعتبر لوحة المفاتيح Input Device?","options":[],"answer":"لأنها تستخدم لإدخال البيانات والأوامر إلى الكمبيوتر.","explanation":"","points":0},{"section":"علل","type":"essay","question":"لماذا يعتبر Monitor من Output Devices?","options":[],"answer":"لأنه يعرض النتائج للمستخدم.","explanation":"","points":0},{"section":"علل","type":"essay","question":"لماذا يعتبر CPU عقل الكمبيوتر?","options":[],"answer":"لأنه ينفذ التعليمات ويعالج البيانات.","explanation":"","points":0},{"section":"علل","type":"essay","question":"لماذا نحتاج إلى Storage?","options":[],"answer":"لتخزين البيانات والملفات والنتائج بحيث يمكن استرجاعها لاحقًا حتى بعد إيقاف تشغيل الجهاز.","explanation":"","points":0},{"section":"علل","type":"essay","question":"لماذا تعتبر RAM ذاكرة مؤقتة?","options":[],"answer":"لأنها تخزن البيانات أثناء تشغيل البرامج، وليست للتخزين الدائم.","explanation":"","points":0},{"section":"أسئلة فهم وتطبيق","type":"essay","question":"قام طالب بكتابة الرقم 90 باستخدام لوحة المفاتيح، ثم قام الكمبيوتر بحساب متوسط درجاته وعرض النتيجة على 
